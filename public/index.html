@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📝 Blog Manager</h1>
+        <p class="subtitle">Create, edit and manage your blogs</p>
+      </header>
+
+      <section class="card">
+        <h2>Create New Blog</h2>
+        <div class="form-group">
+          <input type="text" id="title" placeholder="Blog title" />
+          <input type="text" id="author" placeholder="Author (optional)" />
+          <textarea
+            id="body"
+            placeholder="Write your blog content..."
+          ></textarea>
+          <button class="primary" onclick="createBlog()">Publish</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>All Blogs</h2>
+          <button class="secondary" onclick="loadBlogs()">Refresh</button>
+        </div>
+        <div id="blogs" class="blog-list"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
