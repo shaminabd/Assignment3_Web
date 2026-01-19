@@ -14,7 +14,7 @@
       </header>
 
       <section class="card">
-        <h2>Create New Blog</h2>
+        <h2 id="form-title">Create New Blog</h2>
         <div class="form-group">
           <input type="text" id="title" placeholder="Blog title" />
           <input type="text" id="author" placeholder="Author (optional)" />
@@ -22,7 +22,10 @@
             id="body"
             placeholder="Write your blog content..."
           ></textarea>
-          <button class="primary" onclick="createBlog()">Publish</button>
+          <div class="form-buttons">
+            <button class="primary" id="submit-btn" onclick="createBlog()">Publish</button>
+            <button class="secondary" id="cancel-btn" onclick="cancelEdit()" style="display: none;">Cancel</button>
+          </div>
         </div>
       </section>
 

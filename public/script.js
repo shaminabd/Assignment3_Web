@@ -1,3 +1,5 @@
+let editingBlogId = null;
+
 async function loadBlogs() {
   const res = await fetch("/api/blogs");
   const data = await res.json();
@@ -15,7 +17,7 @@ async function loadBlogs() {
       <h3>${blog.title}</h3>
       <p>${blog.body}</p>
       <small>
-        By ${blog.author || "Anonymous"} • 
+        By ${blog.author || "Anonymous"} •
         ${new Date(blog.createdAt).toLocaleString()}
       </small>
 
@@ -39,32 +41,60 @@ async function createBlog() {
     return;
   }
 
-  await fetch("/api/blogs", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title, body, author }),
-  });
-
-  document.getElementById("title").value = "";
-  document.getElementById("body").value = "";
-  document.getElementById("author").value = "";
+  if (editingBlogId) {
+    await fetch(`/api/blogs/${editingBlogId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, body, author }),
+    });
+    cancelEdit();
+  } else {
+    await fetch("/api/blogs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, body, author }),
+    });
+    clearForm();
+  }
 
   loadBlogs();
 }
 
+function clearForm() {
+  document.getElementById("title").value = "";
+  document.getElementById("body").value = "";
+  document.getElementById("author").value = "";
+}
+
+function cancelEdit() {
+  editingBlogId = null;
+  clearForm();
+  document.getElementById("form-title").textContent = "Create New Blog";
+  document.getElementById("submit-btn").textContent = "Publish";
+  document.getElementById("cancel-btn").style.display = "none";
+}
+
 async function editBlog(id) {
-  const title = prompt("New title:");
-  const body = prompt("New content:");
+  const res = await fetch(`/api/blogs/${id}`);
+  const data = await res.json();
 
-  if (!title || !body) return;
+  if (!data.success) {
+    alert("Failed to load blog");
+    return;
+  }
 
-  await fetch(`/api/blogs/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title, body }),
-  });
+  const blog = data.data;
+  editingBlogId = id;
 
-  loadBlogs();
+  document.getElementById("title").value = blog.title;
+  document.getElementById("body").value = blog.body;
+  document.getElementById("author").value = blog.author || "";
+
+  document.getElementById("form-title").textContent = "Edit Blog";
+  document.getElementById("submit-btn").textContent = "Update";
+  document.getElementById("cancel-btn").style.display = "inline-block";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 async function deleteBlog(id) {
